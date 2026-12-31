@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        "p": {
+          ".read": "$code.matches(/^[0-9]{6}$/)",
+          "$id": {
+            ".write": "$code.matches(/^[0-9]{6}$/) && $id.matches(/^[a-z0-9]{12}$/)",
+            ".validate": "newData.hasChildren(['n', 's', 't'])",
+            "n": { ".validate": "newData.isString() && newData.val().length <= 10" },
+            "s": { ".validate": "newData.isString() && newData.val().length <= 160" },
+            "t": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
